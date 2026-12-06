@@ -1,0 +1,57 @@
+{
+    "geode": "4.2.0",
+    "gd": {
+        "win": "2.206",
+        "android": "2.206",
+        "mac": "2.206"
+    },
+    "id": "gdlikebot.likebot",
+    "name": "Like Bot",
+    "version": "v1.0.0",
+    "developer": "You",
+    "description": "Adds like/dislike bot buttons to comments and levels in Geometry Dash. Load accounts and proxies, then mass-like or dislike any item.",
+    "settings": {
+        "accounts-path": {
+            "type": "file",
+            "default": "accounts.txt",
+            "name": "Accounts File",
+            "description": "Path to accounts.txt (username,password or username,password,accountID,playerID per line)"
+        },
+        "proxies-path": {
+            "type": "file",
+            "default": "proxiesworking.txt",
+            "name": "Proxies File",
+            "description": "Path to proxiesworking.txt (ip:port or protocol://ip:port per line)"
+        },
+        "thread-count": {
+            "type": "int",
+            "default": 4,
+            "min": 1,
+            "max": 32,
+            "name": "Thread Count",
+            "description": "Number of concurrent worker threads"
+        },
+        "desired-likes": {
+            "type": "int",
+            "default": 50,
+            "min": 1,
+            "max": 10000,
+            "name": "Desired Likes",
+            "description": "Number of likes/dislikes to send per run"
+        },
+        "request-timeout": {
+            "type": "int",
+            "default": 10,
+            "min": 3,
+            "max": 60,
+            "name": "Request Timeout (seconds)",
+            "description": "Timeout for each HTTP request"
+        }
+    },
+    "tags": ["online", "enhancement", "utility"],
+    "resources": {
+        "files": [
+            "resources/*"
+        ]
+    }
+}
