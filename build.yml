@@ -13,4 +13,9 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           sdk: v4.10.0
-          configure-args: -DG
+          configure-args: -DCMAKE_CXX_FLAGS=-DFMT_USE_CONSTEVAL=0
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows
+          path: build/*/*.geode
