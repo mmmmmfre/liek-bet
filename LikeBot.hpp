@@ -12,6 +12,10 @@
 #include <atomic>
 #include <fstream>
 #include <sstream>
+#include <deque>
+#include <condition_variable>
+#include <chrono>
+#include <memory>
 
 using namespace geode::prelude;
 

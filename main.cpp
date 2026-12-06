@@ -1,7 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/CommentCell.hpp>
 #include <Geode/modify/InfoLayer.hpp>
-#include <Geode/modify/ProfilePage.hpp>
 #include "BotPopup.hpp"
 #include "LikeBot.hpp"
 
@@ -59,7 +58,7 @@ class $modify(BotCommentCell, CommentCell) {
         int special;
         LikeType type;
 
-        if (comment->m_accountComment) {
+        if (this->m_accountComment) {
             // Account comment
             type = LikeType::AccountComment;
             special = comment->m_accountID;
@@ -125,20 +124,5 @@ class $modify(BotInfoLayer, InfoLayer) {
         if (popup) {
             popup->show();
         }
-    }
-};
-
-// ======================== Profile Page ========================
-// Add bot button to profile pages for account comment liking
-
-class $modify(BotProfilePage, ProfilePage) {
-    void loadPageFromUserInfo(GJUserScore* score) {
-        ProfilePage::loadPageFromUserInfo(score);
-
-        if (!score) return;
-
-        // We don't add per-comment buttons here (those are handled by CommentCell)
-        // But we could add a general "bot all comments" button if needed
-        // For now, the CommentCell hooks handle individual comment buttons
     }
 };

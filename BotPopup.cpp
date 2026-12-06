@@ -97,7 +97,7 @@ bool BotPopup::setup(int itemID, LikeType type, int special) {
     menu->addChild(dislikeLabel);
 
     // Stop button (hidden initially)
-    auto stopSpr = ButtonSprite::create("Stop", "goldFont.fnt", "GJ_button_06.png", 0.8f);
+    auto stopSpr = ButtonSprite::create("Stop");
     m_stopBtn = CCMenuItemSpriteExtra::create(
         stopSpr, this, menu_selector(BotPopup::onStop)
     );
