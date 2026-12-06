@@ -111,7 +111,8 @@ namespace {
         if (valb > -6) {
             out.push_back(b64chars[((val << 8) >> (valb + 8)) & 0x3F]);
         }
-        // No padding for URL-safe base64
+        // Match Python's urlsafe_b64encode: pad with '='
+        while (out.size() % 4 != 0) out.push_back('=');
         return out;
     }
 }
@@ -386,7 +387,12 @@ bool LikeBot::sendLikeRequest(
     std::string body;
     auto addField = [&](const std::string& key, const std::string& val) {
         if (!body.empty()) body += "&";
-        body += key + "=" + val;
+        std::string enc;
+        for (unsigned char c : val) {
+            if (isalnum(c) || c == '-' || c == '_' || c == '.' || c == '~') enc += (char)c;
+            else { char buf[4]; snprintf(buf, sizeof(buf), "%%%02X", c); enc += buf; }
+        }
+        body += key + "=" + enc;
     };
 
     addField("gameVersion", "22");
